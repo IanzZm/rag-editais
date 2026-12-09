@@ -18,8 +18,3 @@ def gerar_chunks(caminho, nome_arquivo, orgao, tipo, ano):
             }
             chunks.append(chunk)
     return chunks
-
-
-teste =  gerar_chunks("data/pdfs/Edital_reingresso_2027_reitificado_2.pdf","Edital_reingresso_2027_reitificado_2.pdf", "UFRN", "Informativo", 2026)
-
-print(teste)
