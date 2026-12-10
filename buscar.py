@@ -9,7 +9,7 @@ cliente = MongoClient(os.getenv("MONGODB_URI"))
 colecao = cliente["rag_editais"]["chunks"]
 
 modelo = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
-pergunta = "qual o auxilio da bolsa transporte"
+pergunta = "Quando são as inscrições?"
 vetor_pergunta = modelo.encode(pergunta)
 vetor_pergunta = vetor_pergunta.tolist()
 
@@ -53,6 +53,6 @@ regras = (
 prompt = regras + "\n\nTrechos:\n" + contexto + "\nPergunta: " + pergunta
 
 cliente_gemini = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-resposta = cliente_gemini.models.generate_content(model="gemini-3.8-flash", contents=prompt)
+resposta = cliente_gemini.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
 
 print(resposta.text)
