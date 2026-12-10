@@ -9,7 +9,7 @@ colecao = cliente["rag_editais"]["chunks"]
 
 modelo = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
 
-vetor_pergunta = modelo.encode("Quando é a matrícula do reingresso?")
+vetor_pergunta = modelo.encode("Quando são as inscrições?")
 vetor_pergunta = vetor_pergunta.tolist()
 
 pipeline = [
@@ -19,11 +19,14 @@ pipeline = [
             "path": "vetor",
             "queryVector": vetor_pergunta,
             "numCandidates": 100,
-            "limit": 5
+            "limit": 5,
+            "filter": {"orgao": "git add buscar.py"}
+            
         }
     },
     {
         "$project": {
+            "nome_arquivo": 1,
             "texto": 1,
             "pagina": 1,
             "nota": {"$meta": "vectorSearchScore"}
@@ -34,4 +37,4 @@ pipeline = [
 resultados = colecao.aggregate(pipeline)
 
 for resultado in resultados:
-    print(resultado["pagina"], resultado["nota"], resultado["texto"][:200])
+    print(resultado["pagina"], resultado["nota"], resultado["texto"][:200], resultado["nome_arquivo"])
