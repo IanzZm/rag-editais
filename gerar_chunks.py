@@ -6,7 +6,7 @@ def gerar_chunks(caminho, nome_arquivo, orgao, tipo, ano):
     doc = pymupdf.open(caminho)
     for numero, pagina in enumerate(doc):
         texto = pagina.get_text()
-        pedacos = dividir(texto, 800, 150)
+        pedacos = dividir(texto, 500, 200)
         for pedaco in pedacos:
             chunk = {
                 "texto": pedaco,
